@@ -8,13 +8,34 @@ description: Open-source projects Islam Gagiev has contributed to.
   <h1>Open source</h1>
   <p>{% include totals.html %} Counted on GitHub, {{ site.data.contributions.updated | date: "%B %Y" }}.</p>
 </header>
+{%- assign languages = site.data.contributions.projects | group_by: "language" | sort: "size" | reverse -%}
+{%- for language in languages %}
+<section class="lang" id="{{ language.name | slugify }}">
+{%- assign lang_merged = 0 -%}{%- for c in language.items -%}{%- assign lang_merged = lang_merged | plus: c.merged | plus: c.commits -%}{%- endfor %}
+<h2 class="year">{{ language.name }} <span>{{ language.size }} project{% if language.size != 1 %}s{% endif %}, {{ lang_merged }} contribution{% if lang_merged != 1 %}s{% endif %}</span></h2>
 <ul class="projects">
-  {%- for c in site.data.contributions.projects %}
+  {%- for c in language.items %}
   <li>
-    <div class="projects__head"><a href="https://github.com/{{ c.repo }}">{{ c.name }}</a><span>{{ c.language }}, {% if c.merged > 0 %}{{ c.merged }} merged{% else %}{{ c.commits }} commit{% if c.commits != 1 %}s{% endif %}{% endif %}</span></div>
+    <div class="projects__head"><a href="https://github.com/{{ c.repo }}">{{ c.name }}</a><span>{% if c.merged > 0 %}<a href="https://github.com/{{ c.repo }}/pulls?q=is%3Apr+is%3Amerged+author%3A{{ site.github }}">{{ c.merged }} merged</a>{% else %}<a href="https://github.com/{{ c.repo }}/commits?author={{ site.github }}">{{ c.commits }} commit{% if c.commits != 1 %}s{% endif %}</a>{% endif %}, {% if c.since == c.until %}{{ c.since }}{% else %}{{ c.since }} to {{ c.until }}{% endif %}</span></div>
     <span class="projects__repo">{{ c.repo }}</span>
     {% if c.description %}<p>{{ c.description }}</p>{% endif %}
-    {% if c.note %}<p><a href="{{ c.note_url }}">{{ c.note }}</a></p>{% endif %}
+    {%- if c.prs %}
+    <ul class="merges">
+      {%- for pr in c.prs %}
+      <li><a href="https://github.com/{{ c.repo }}/pull/{{ pr.number }}">#{{ pr.number }}</a> {{ pr.title }}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    {%- if c.commit_list %}
+    <ul class="merges">
+      {%- for cm in c.commit_list %}
+      <li><a href="https://github.com/{{ c.repo }}/commit/{{ cm.sha }}">{{ cm.sha | slice: 0, 7 }}</a> {{ cm.title }}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    {% if c.note_html %}<p>{{ c.note_html }}</p>{% endif %}
   </li>
   {%- endfor %}
 </ul>
+</section>
+{%- endfor %}
