@@ -1,0 +1,13 @@
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+node_modules/
+vendor/
+.bundle/
+public/vite*
+tmp/
+.DS_Store
+assets/images/og/
+_config.ci.yml
+research/

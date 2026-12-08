@@ -1,0 +1,18 @@
+---
+layout: default
+---
+{%- include minutes.html content=content -%}
+<article>
+  <header class="post-head">
+    <p class="entry__meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>, {{ minutes }} min read</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="post-head__lede">{{ page.description }}</p>{% endif %}
+  </header>
+  <div class="prose">{{ content }}</div>
+</article>
+{%- if page.previous.url or page.next.url %}
+<nav class="block post-nav" aria-label="More articles">
+  {%- if page.next.url %}<a href="{{ page.next.url | relative_url }}"><span>Newer</span>{{ page.next.title }}</a>{% endif %}
+  {%- if page.previous.url %}<a class="post-nav__older" href="{{ page.previous.url | relative_url }}"><span>Older</span>{{ page.previous.title }}</a>{% endif %}
+</nav>
+{%- endif %}

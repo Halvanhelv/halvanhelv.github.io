@@ -1,0 +1,103 @@
+# Outside open-source projects with merged pull requests (`merged`) or commits
+# landed without a pull request (`commits`) by Halvanhelv, not counting his own
+# repositories, his employer's or course homework.
+# `since`/`until` are the years of the first and latest contribution.
+# `featured: true` shows it on the home page.
+updated: 2026-12-09
+
+projects:
+  - name: "Spinel"
+    repo: matz/spinel
+    language: C
+    merged: 9
+    since: 2026
+    until: 2026
+    featured: true
+    description: "Matz's ahead-of-time compiler for Ruby."
+
+  - name: "Tabletist"
+    repo: igor-alexandrov/tabletist
+    language: Rust
+    merged: 5
+    since: 2026
+    until: 2026
+    featured: true
+    description: "A native database client for PostgreSQL, MySQL and SQLite."
+
+  - name: "RubyLLM"
+    repo: crmne/ruby_llm
+    language: Ruby
+    merged: 2
+    since: 2026
+    until: 2026
+    featured: true
+    description: "The Ruby AI framework."
+    note: "Proposed moving Perplexity chat to the Agent API; it shipped in RubyLLM 2.1 with credit in the release notes."
+    note_url: https://github.com/crmne/ruby_llm/releases/tag/v2.1.0
+
+  - name: "Sorbet"
+    repo: sorbet/sorbet
+    language: C++
+    merged: 1
+    since: 2026
+    until: 2026
+    featured: true
+    description: "A fast type checker for Ruby."
+
+  - name: "Containerization"
+    repo: apple/containerization
+    language: Swift
+    merged: 1
+    since: 2026
+    until: 2026
+    featured: true
+    description: "A Swift package for running Linux containers on macOS."
+
+  - name: "fastframe"
+    repo: crmne/fastframe
+    language: Rust
+    merged: 0
+    commits: 1
+    since: 2026
+    until: 2026
+    description: "The shared foundation for native Rust apps built with egui."
+
+  - name: "AnyCable"
+    repo: anycable/anycable
+    language: Go
+    merged: 1
+    since: 2026
+    until: 2026
+    description: "A realtime server for two-way communication with any backend."
+
+  - name: "annotaterb"
+    repo: drwl/annotaterb
+    language: Ruby
+    merged: 1
+    since: 2026
+    until: 2026
+    description: "Annotations for Rails models and route files."
+
+  - name: "kamal-backup"
+    repo: crmne/kamal-backup
+    language: Ruby
+    merged: 1
+    since: 2026
+    until: 2026
+    description: "Scheduled Rails backups for Kamal."
+
+  - name: "Kino"
+    repo: yaroslav/kino
+    language: Rust
+    merged: 1
+    since: 2026
+    until: 2026
+    description: "A Ractor web server for Ruby, with a Rust front end."
+
+  - name: "rea"
+    repo: morluto/rea
+    language: TypeScript
+    merged: 1
+    since: 2026
+    until: 2026
+    description: "Reverse-engineering tooling, from app behavior down to native binaries."

@@ -1,0 +1,24 @@
+# Shown under "Made" on the home page, in this order. `hue` colors the card.
+- name: browser_review_gate
+  url: https://github.com/Halvanhelv/browser_review_gate
+  language: Ruby
+  hue: 30
+  description: A gem that keeps human review of a pull request behind a browser run of its browser-visible changes, done by an AI coding agent.
+
+- name: translation_diff
+  url: https://github.com/Halvanhelv/translation_diff
+  language: Ruby
+  hue: 175
+  description: A translation cache for Ruby that re-translates only the sentences that changed. DeepL, Google, Azure, ModernMT, LibreTranslate and Amazon.
+
+- name: Invoice generator
+  url: https://github.com/Halvanhelv/invoice-generator
+  language: Rust
+  hue: 45
+  description: A native desktop app for monthly invoices, written in Rust with egui.
+
+- name: Gravity Defied
+  url: https://github.com/Halvanhelv/gravity-defied
+  language: Ruby
+  hue: 265
+  description: The 2004 J2ME motorbike game, ported to DragonRuby GTK.

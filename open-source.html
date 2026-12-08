@@ -1,0 +1,20 @@
+---
+layout: default
+permalink: /open-source
+title: Open source
+description: Open-source projects Islam Gagiev has contributed to.
+---
+<header class="page-head">
+  <h1>Open source</h1>
+  <p>{% include totals.html %} Counted on GitHub, {{ site.data.contributions.updated | date: "%B %Y" }}.</p>
+</header>
+<ul class="projects">
+  {%- for c in site.data.contributions.projects %}
+  <li>
+    <div class="projects__head"><a href="https://github.com/{{ c.repo }}">{{ c.name }}</a><span>{{ c.language }}, {% if c.merged > 0 %}{{ c.merged }} merged{% else %}{{ c.commits }} commit{% if c.commits != 1 %}s{% endif %}{% endif %}</span></div>
+    <span class="projects__repo">{{ c.repo }}</span>
+    {% if c.description %}<p>{{ c.description }}</p>{% endif %}
+    {% if c.note %}<p><a href="{{ c.note_url }}">{{ c.note }}</a></p>{% endif %}
+  </li>
+  {%- endfor %}
+</ul>

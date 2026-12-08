@@ -1,0 +1,15 @@
+# Talks, streams and lectures, newest first. `youtube_id` embeds a recording.
+- date: 2026-03-05
+  name: "Automation as a business accelerator"
+  event: "Master.hub, Academy of Digital Development"
+  location: "Magas, Russia"
+  url: https://www.instagram.com/p/DVZCQRejOSK/
+  summary: "A lecture (in Russian) on taking routine work off a team and speeding up business processes with automation and AI tools."
+
+- date: 2021-08-22
+  name: "Is it worth learning IT on expensive, long courses?"
+  event: "Ingternet, the Ingush IT community"
+  location: "Online stream"
+  url: https://t.me/ingternet/209
+  youtube_id: nZHPuJFQ3D8
+  summary: "Guest on the community's live stream (in Russian): how I moved from PHP to Ruby on Rails, and what paid courses do and don't give you."

@@ -1,0 +1,11 @@
+{
+  "name": "halvanhelv.github.io",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "tailwindcss": "^4.1.0",
+    "vite": "^7.0.0",
+    "vite-plugin-ruby": "^5.1.1"
+  }
+}

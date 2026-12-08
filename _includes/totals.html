@@ -1,0 +1,2 @@
+{%- assign merged = 0 -%}{%- assign commits = 0 -%}{%- for p in site.data.contributions.projects -%}{%- assign merged = merged | plus: p.merged -%}{%- assign commits = commits | plus: p.commits -%}{%- endfor -%}
+{{ merged }} pull requests merged{% if commits > 0 %} and {% if commits == 1 %}one direct commit{% else %}{{ commits }} direct commits{% endif %}{% endif %}, in {{ site.data.contributions.projects.size }} projects.

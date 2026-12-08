@@ -1,0 +1,93 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Checks a built site in _site before it is deployed:
+#   - internal links, images, scripts and stylesheets resolve (html-proofer);
+#   - every page's canonical URL is under the site URL and matches its own path;
+#   - feed.xml and sitemap.xml parse, point at the site URL, and sitemap
+#     entries exist on disk;
+#   - nothing private (research notes, sources) was published.
+# Usage: bin/validate [site_url]   (defaults to `url` in _config.yml)
+
+require "bundler/setup"
+require "html-proofer"
+require "nokogiri"
+require "yaml"
+require "uri"
+
+SITE_DIR = File.expand_path("../_site", __dir__)
+site_url = (ARGV[0] || YAML.load_file(File.expand_path("../_config.yml", __dir__))["url"]).chomp("/")
+errors = []
+
+abort "No #{SITE_DIR}: run the build first" unless Dir.exist?(SITE_DIR)
+
+HTMLProofer.check_directory(
+  SITE_DIR,
+  checks: %w[Links Images Scripts Favicon OpenGraph],
+  disable_external: true,
+  enforce_https: true,
+  ignore_empty_alt: true,
+  swap_urls: { %r{\A#{Regexp.escape(site_url)}} => "" }
+).run
+
+def path_on_disk(path)
+  path = URI(path).path
+  candidates = [path, "#{path}.html", File.join(path, "index.html")]
+  candidates.map { |c| File.join(SITE_DIR, c) }.find { |f| File.file?(f) }
+end
+
+Dir.glob("#{SITE_DIR}/**/*.html").each do |file|
+  rel = file.delete_prefix(SITE_DIR)
+  next if rel == "/404.html"
+
+  doc = Nokogiri::HTML(File.read(file))
+  canonical = doc.at('link[rel="canonical"]')&.[]("href")
+  expected = rel.sub(%r{/index\.html\z}, "/").sub(/\.html\z/, "")
+  if canonical.nil?
+    errors << "#{rel}: no canonical link"
+  elsif canonical != "#{site_url}#{expected}"
+    errors << "#{rel}: canonical #{canonical}, expected #{site_url}#{expected}"
+  end
+  errors << "#{rel}: no <title>" if doc.at("title").to_s.empty?
+  og_image = doc.at('meta[property="og:image"]')&.[]("content")
+  if og_image.nil?
+    errors << "#{rel}: no og:image"
+  elsif og_image.start_with?(site_url) && !path_on_disk(og_image.delete_prefix(site_url))
+    errors << "#{rel}: og:image #{og_image} does not exist"
+  end
+end
+
+feed = Nokogiri::XML(File.read(File.join(SITE_DIR, "feed.xml"))) { |c| c.strict }
+errors << "feed.xml: channel link is not #{site_url}/" unless feed.at("channel > link")&.text == "#{site_url}/"
+feed.css("item").each do |item|
+  link = item.at("link").text
+  errors << "feed.xml: item without title" if item.at("title").text.strip.empty?
+  if link.start_with?(site_url)
+    errors << "feed.xml: #{link} does not exist" unless path_on_disk(link.delete_prefix(site_url))
+  elsif !link.start_with?("https://")
+    errors << "feed.xml: #{link} is not an https URL"
+  end
+end
+
+sitemap = Nokogiri::XML(File.read(File.join(SITE_DIR, "sitemap.xml"))) { |c| c.strict }
+locs = sitemap.css("loc").map(&:text)
+errors << "sitemap.xml: empty" if locs.empty?
+locs.each do |loc|
+  next errors << "sitemap.xml: #{loc} is not under #{site_url}" unless loc.start_with?(site_url)
+  errors << "sitemap.xml: #{loc} does not exist" unless path_on_disk(loc.delete_prefix(site_url).then { |p| p.empty? ? "/" : p })
+end
+
+private_paths = %w[research Gemfile Gemfile.lock package.json vite.config.js config bin README.md node_modules ]
+private_paths.each do |p|
+  errors << "#{p} was published" if File.exist?(File.join(SITE_DIR, p))
+end
+Dir.glob("#{SITE_DIR}/**/*.{html,xml}").each do |file|
+  text = File.read(file)
+  errors << "#{file.delete_prefix(SITE_DIR)} mentions localhost" if text.include?("localhost") || text.include?("127.0.0.1")
+end
+
+if errors.any?
+  warn errors.map { |e| "✗ #{e}" }
+  abort "#{errors.size} problem(s) found"
+end
+puts "✓ canonical URLs, feed (#{feed.css('item').size} items) and sitemap (#{locs.size} URLs) check out"

@@ -1,0 +1,7 @@
+{%- assign t = include.talk -%}
+<article class="entry">
+  <p class="entry__meta"><time datetime="{{ t.date | date: '%Y-%m-%d' }}">{{ t.date | date: "%-d %B %Y" }}</time>{% if t.event %}, {{ t.event }}{% endif %}{% if t.location %}, {{ t.location }}{% endif %}</p>
+  <h2>{% if t.url %}<a href="{{ t.url }}">{{ t.name }}</a>{% else %}{{ t.name }}{% endif %}</h2>
+  {% if t.summary %}<p>{{ t.summary }}</p>{% endif %}
+  {% if t.youtube_id %}<iframe class="video" loading="lazy" src="https://www.youtube-nocookie.com/embed/{{ t.youtube_id }}" title="{{ t.name | escape }}" allow="encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>{% endif %}
+</article>

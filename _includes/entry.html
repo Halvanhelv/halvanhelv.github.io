@@ -1,0 +1,7 @@
+{%- assign p = include.post -%}
+{%- include minutes.html content=p.content -%}
+<article class="entry">
+  <p class="entry__meta"><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%-d %B %Y" }}</time>, {{ minutes }} min read</p>
+  <h2><a href="{{ p.url | relative_url }}" rel="bookmark">{{ p.title }}</a></h2>
+  {% if p.description %}{% unless p.title contains p.description %}<p>{{ p.description }}</p>{% endunless %}{% endif %}
+</article>

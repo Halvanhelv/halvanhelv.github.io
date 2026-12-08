@@ -1,0 +1,19 @@
+---
+layout: default
+permalink: /archive
+title: Writing
+description: Articles by Islam Gagiev on Ruby, Rails and building with AI.
+---
+<header class="page-head">
+  <h1>Writing</h1>
+  <p>{{ site.posts.size }} articles on Ruby, Rails and building with AI. Also in the <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>.</p>
+</header>
+{%- assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" -%}
+{%- for year in years %}
+<h2 class="year">{{ year.name }}</h2>
+<ul class="compact">
+  {%- for p in year.items %}
+  <li><a href="{{ p.url | relative_url }}" rel="bookmark">{{ p.title }}</a><span>{{ p.date | date: "%-d %b" }}</span></li>
+  {%- endfor %}
+</ul>
+{%- endfor %}

@@ -1,0 +1,17 @@
+.prose pre {
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.6;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px 20px;
+  overflow-x: auto;
+}
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs { color: #7d8c86; font-style: italic; }
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kt, .highlight .ow { color: #e0b07a; }
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sh, .highlight .si, .highlight .sx, .highlight .ss, .highlight .dl { color: #a9d19b; }
+.highlight .no, .highlight .nc, .highlight .nn, .highlight .vc, .highlight .vi, .highlight .vg { color: #9db0f0; }
+.highlight .nf, .highlight .fm, .highlight .nb, .highlight .bp, .highlight .nt, .highlight .na { color: #8fd0c8; }
+.highlight .m, .highlight .mi, .highlight .mf, .highlight .mh, .highlight .kc { color: #e6a3a3; }
+.highlight .err { color: inherit; background: none; }

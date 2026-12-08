@@ -1,0 +1,46 @@
+---
+layout: default
+title: Islam Gagiev
+---
+<header class="intro">
+  <h1>Notes from building AI features in Rails</h1>
+  <p>I'm Islam, a Ruby on Rails engineer and team lead at <a href="https://jetrockets.com">JetRockets</a>. I write about what we ship, what broke, and the fixes I sent upstream.</p>
+</header>
+
+<section aria-label="Articles">
+  {%- for post in site.posts %}{% include entry.html post=post %}{% endfor %}
+</section>
+
+<section class="block" aria-labelledby="oss">
+  <h2 id="oss"><a href="{{ '/open-source' | relative_url }}">Open source</a></h2>
+  <p>{% include totals.html %}</p>
+  <ul class="compact">
+    {%- for c in site.data.contributions.projects %}{% if c.featured %}
+    <li><a href="https://github.com/{{ c.repo }}">{{ c.name }}</a><span>{% if c.merged > 0 %}{{ c.merged }} merged{% else %}{{ c.commits }} commit{% if c.commits != 1 %}s{% endif %}{% endif %}</span></li>
+    {%- endif %}{% endfor %}
+  </ul>
+  <p><a href="{{ '/open-source' | relative_url }}">All {{ site.data.contributions.projects.size }} projects</a></p>
+</section>
+
+{% if site.data.projects.size > 0 %}
+<section class="block" aria-labelledby="made">
+  <h2 id="made">Also made</h2>
+  <ul class="projects">
+    {%- for project in site.data.projects %}
+    <li><div class="projects__head"><a href="{{ project.url }}">{{ project.name }}</a><span>{{ project.language }}</span></div><p>{{ project.description }}</p></li>
+    {%- endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{%- assign talks = site.data.talks | sort: "date" | reverse -%}
+{% if talks.size > 0 %}
+<section class="block" aria-labelledby="talks">
+  <h2 id="talks"><a href="{{ '/talks' | relative_url }}">Talks</a></h2>
+  <ul class="compact">
+    {%- for t in talks %}
+    <li><a href="{{ '/talks' | relative_url }}">{{ t.name }}</a><span>{{ t.date | date: "%B %Y" }}</span></li>
+    {%- endfor %}
+  </ul>
+</section>
+{% endif %}

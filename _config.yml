@@ -1,0 +1,81 @@
+# Site
+title: "Islam Gagiev"
+description: "Ruby on Rails engineer and team lead at JetRockets, open-source contributor."
+lang: en
+timezone: Asia/Tbilisi
+# The public origin. CI overrides it with the origin GitHub Pages reports, so a
+# custom domain set in the repository's Pages settings needs no change here.
+url: "https://halvanhelv.github.io"
+baseurl: ""
+permalink: /blog/:title
+
+author:
+  name: "Islam Gagiev"
+  statement: "Ruby on Rails engineer and team lead at JetRockets. I build AI features into Rails products, and contribute to Ruby tooling, from RubyLLM to Matz's Spinel compiler."
+  bio: "Ruby on Rails engineer and team lead at JetRockets. Open-source contributor and author of browser_review_gate and translation_diff."
+
+github: "Halvanhelv"
+linkedin: "islam-gagiev"
+
+navigation:
+  - text: Writing
+    url: /archive
+  - text: Talks
+    url: /talks
+  - text: Open source
+    url: /open-source
+  - text: About
+    url: /about
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+excerpt_separator: <!--more-->
+
+plugins:
+  - jekyll/vite
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-og-image
+
+og_image:
+  collections: ["posts", "pages"]
+  output_dir: "assets/images/og"
+  canvas:
+    background_color: "#17201E"
+  header:
+    font_family: "DejaVu Sans, Bold"
+    color: "#E4EAE6"
+  content:
+    font_family: "DejaVu Sans"
+    color: "#B9C5C0"
+  domain: "halvanhelv.github.io"
+  border_bottom:
+    width: 18
+    fill:
+      - "#8FD0C8"
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - bin
+  - config
+  - research
+  - node_modules
+  - vendor
+  - tmp
+  - Gemfile
+  - Gemfile.lock
+  - package.json
+  - package-lock.json
+  - Procfile.dev
+  - README.md
+  - vite.config.js
+  - .ruby-version
+  - .node-version

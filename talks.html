@@ -1,0 +1,12 @@
+---
+layout: default
+permalink: /talks
+title: Talks
+description: Talks, community streams and lectures by Islam Gagiev.
+---
+<header class="page-head">
+  <h1>Talks</h1>
+  <p>Community streams and lectures on learning to program, Ruby on Rails, and automating work with AI tools.</p>
+</header>
+{%- assign talks = site.data.talks | sort: "date" | reverse -%}
+{%- for talk in talks %}{% include talk.html talk=talk %}{% endfor %}
