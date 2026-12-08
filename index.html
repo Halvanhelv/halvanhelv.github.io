@@ -3,8 +3,11 @@ layout: default
 title: Islam Gagiev
 ---
 <header class="intro">
-  <h1>Notes from building AI features in Rails</h1>
-  <p>I'm Islam, a Ruby on Rails engineer and team lead at <a href="https://jetrockets.com">JetRockets</a>. I write about what we ship, what broke, and the fixes I sent upstream.</p>
+  <h1>{{ site.author.name }}</h1>
+  <p>Ruby on Rails engineer and team lead at <a href="https://jetrockets.com">JetRockets</a>. I build AI features into Rails products, contribute to Ruby tooling from RubyLLM to Matz's Spinel compiler, and write here about what worked and what didn't.</p>
+  <nav class="intro__links" aria-label="Profiles">
+    {%- for s in site.socials %}<a rel="me" href="{{ s.url }}">{{ s.name }}</a>{% endfor %}
+  </nav>
 </header>
 
 <section aria-labelledby="writing">
