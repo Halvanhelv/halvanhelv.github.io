@@ -70,9 +70,6 @@ a:hover { color: var(--accent-hover); }
 .projects__head span, .projects__repo { color: var(--muted); font-size: 15px; }
 .projects__head span a { font-size: 15px; font-weight: 400; }
 .projects p { color: var(--text-2); }
-.merges { list-style: none; padding: 0; margin-top: 4px; font-size: 16px; color: var(--text-2); }
-.projects .merges li { display: block; border: 0; padding: 2px 0; }
-.merges a { font-family: var(--mono); font-size: 14px; margin-right: 6px; font-variant-numeric: tabular-nums; }
 
 .post-head { padding: 72px 0 40px; display: flex; flex-direction: column; gap: 16px; }
 .post-head h1 { font-size: 44px; line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; }

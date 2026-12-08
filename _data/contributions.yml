@@ -14,25 +14,6 @@ projects:
     until: 2026
     featured: true
     description: "Matz's ahead-of-time compiler for Ruby."
-    prs:
-      - number: 132
-        title: "feat(codegen,runtime): add Integer#lcm"
-      - number: 175
-        title: "feat(codegen,runtime): add two-argument Integer#pow(exp, mod)"
-      - number: 220
-        title: "feat(codegen): add Integer#allbits?"
-      - number: 221
-        title: "feat(codegen): add Integer#anybits?"
-      - number: 222
-        title: "feat(codegen): add Integer#nobits?"
-      - number: 259
-        title: "feat(codegen): add Integer#pred"
-      - number: 260
-        title: "feat(codegen,runtime): add Integer#ceildiv"
-      - number: 261
-        title: "feat(codegen,runtime): add String#chop"
-      - number: 342
-        title: "feat(codegen): add Integer#div"
 
   - name: "Tabletist"
     repo: igor-alexandrov/tabletist
@@ -42,17 +23,6 @@ projects:
     until: 2026
     featured: true
     description: "A native database client for PostgreSQL, MySQL and SQLite."
-    prs:
-      - number: 66
-        title: "Fix database switching through PgBouncer routing aliases"
-      - number: 96
-        title: "Forget the recent objects when the database is switched"
-      - number: 97
-        title: "Write a float past plain digits with its exponent"
-      - number: 98
-        title: "Mark the header's row estimate as one, and keep a count as the estimate"
-      - number: 99
-        title: "Count a column under the hidden-columns pill as out of view"
 
   - name: "RubyLLM"
     repo: crmne/ruby_llm
@@ -62,12 +32,7 @@ projects:
     until: 2026
     featured: true
     description: "The Ruby AI framework."
-    prs:
-      - number: 994
-        title: "Cap Anthropic models on the Perplexity Agent API"
-      - number: 995
-        title: "Document the Sonar search options move in the upgrade guide"
-    note_html: 'Also proposed moving Perplexity chat to the Agent API (<a href="https://github.com/crmne/ruby_llm/issues/984">issue #984</a>); it shipped in RubyLLM 2.1, credited in the <a href="https://github.com/crmne/ruby_llm/releases/tag/v2.1.0">release notes</a>.'
+    note_html: 'Also prototyped Perplexity chat on the Agent API in <a href="https://github.com/crmne/ruby_llm/issues/984">#984</a>. The maintainer built on that prototype in <a href="https://github.com/crmne/ruby_llm/commit/cbbc958986c8a640c634a831848ba9939619d11d">cbbc958</a>, which shipped in <a href="https://github.com/crmne/ruby_llm/releases/tag/v2.1.0">RubyLLM 2.1</a>.'
 
   - name: "Sorbet"
     repo: sorbet/sorbet
@@ -77,9 +42,6 @@ projects:
     until: 2026
     featured: true
     description: "A fast type checker for Ruby."
-    prs:
-      - number: 10411
-        title: "Show constant kind in hover"
 
   - name: "Containerization"
     repo: apple/containerization
@@ -89,9 +51,6 @@ projects:
     until: 2026
     featured: true
     description: "A Swift package for running Linux containers on macOS."
-    prs:
-      - number: 783
-        title: "fix(oci): render arm64 platform description without redundant v8"
 
   - name: "fastframe"
     repo: crmne/fastframe
@@ -101,9 +60,6 @@ projects:
     since: 2026
     until: 2026
     description: "The shared foundation for native Rust apps built with egui."
-    commit_list:
-      - sha: ecd7d44586a77d09574ea5c762b3a9358b6e518b
-        title: "Let an app serve its releases from its own HTTPS feed"
 
   - name: "AnyCable"
     repo: anycable/anycable
@@ -112,9 +68,6 @@ projects:
     since: 2026
     until: 2026
     description: "A realtime server for two-way communication with any backend."
-    prs:
-      - number: 309
-        title: "fix(sse): split multi-line payloads across data: fields"
 
   - name: "annotaterb"
     repo: drwl/annotaterb
@@ -123,9 +76,6 @@ projects:
     since: 2026
     until: 2026
     description: "Annotations for Rails models and route files."
-    prs:
-      - number: 353
-        title: "Keep fixture annotations out of ERB blocks (#345)"
 
   - name: "kamal-backup"
     repo: crmne/kamal-backup
@@ -134,9 +84,6 @@ projects:
     since: 2026
     until: 2026
     description: "Scheduled Rails backups for Kamal."
-    prs:
-      - number: 3
-        title: "Improve test coverage for Evidence, Command, and Redactor"
 
   - name: "Kino"
     repo: yaroslav/kino
@@ -145,9 +92,6 @@ projects:
     since: 2026
     until: 2026
     description: "A Ractor web server for Ruby, with a Rust front end."
-    prs:
-      - number: 2
-        title: "test: add CLI module specs"
 
   - name: "rea"
     repo: morluto/rea
@@ -156,6 +100,3 @@ projects:
     since: 2026
     until: 2026
     description: "Reverse-engineering tooling, from app behavior down to native binaries."
-    prs:
-      - number: 15502
-        title: "fix(artifacts): preserve pre-epoch ar member timestamps"
