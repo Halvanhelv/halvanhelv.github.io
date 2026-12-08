@@ -21,12 +21,16 @@ linkedin: "islam-gagiev"
 # Shown in the footer of every page.
 socials:
   - name: GitHub
+    icon: github
     url: https://github.com/Halvanhelv
   - name: LinkedIn
+    icon: linkedin
     url: https://www.linkedin.com/in/islam-gagiev/
   - name: Instagram
+    icon: instagram
     url: https://www.instagram.com/islam_gagiev_101
   - name: HackerNoon
+    icon: hackernoon
     url: https://hackernoon.com/u/islam-gagiev-ruby
 
 navigation:

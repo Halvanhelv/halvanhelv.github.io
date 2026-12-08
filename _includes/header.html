@@ -1,5 +1,6 @@
-<nav class="top" aria-label="Primary">
-  <a class="top__name" href="{{ '/' | relative_url }}">{{ site.author.name }}</a>
+<header class="top">
+  <a class="top__name" href="{{ '/' | relative_url }}"><img src="{{ '/assets/images/portrait-square.jpg' | relative_url }}" alt="" width="36" height="36" />{{ site.author.name }}</a>
+  <nav class="top__nav" aria-label="Primary">
   {%- assign page_path = page.url | remove: '.html' -%}
   {%- for link in site.navigation -%}
   {%- assign current = false -%}
@@ -7,5 +8,6 @@
   {%- if link.url == '/archive' and page.layout == 'post' -%}{%- assign current = true -%}{%- endif %}
   <a href="{{ link.url | relative_url }}"{% if current %} aria-current="page"{% endif %}>{{ link.text }}</a>
   {%- endfor %}
-  <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-</nav>
+  </nav>
+  {% include socials.html compact=true %}
+</header>

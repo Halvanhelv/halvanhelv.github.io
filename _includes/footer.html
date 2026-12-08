@@ -1,7 +1,4 @@
 <footer class="foot">
-  {%- for s in site.socials %}
-  <a rel="me" href="{{ s.url }}">{{ s.name }}</a>
-  {%- endfor %}
-  <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+  {% include socials.html %}
   <span>Built with Jekyll, hosted on GitHub Pages</span>
 </footer>
