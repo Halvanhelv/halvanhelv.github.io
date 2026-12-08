@@ -97,3 +97,13 @@ a:hover { color: var(--accent-hover); }
   .foot span { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.made { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+.made li { display: flex; flex-direction: column; gap: 6px; padding: 20px 0 24px; border-top: 1px solid var(--line); }
+.made a { font-size: 20px; font-weight: 600; color: var(--text); text-decoration: none; }
+.made a:hover { color: var(--accent); }
+.made p { font-size: 16px; color: var(--text-2); }
+.made span { margin-top: auto; font-size: 14px; color: var(--muted); }
+@media (max-width: 560px) { .made { grid-template-columns: 1fr; } }
+.more { padding-top: 16px; font-size: 17px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

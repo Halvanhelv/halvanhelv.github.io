@@ -1,24 +1,35 @@
-# Shown under "Made" on the home page, in this order. `hue` colors the card.
+# My own open-source projects, shown on the home page in this order.
 - name: browser_review_gate
   url: https://github.com/Halvanhelv/browser_review_gate
   language: Ruby
-  hue: 30
   description: A gem that keeps human review of a pull request behind a browser run of its browser-visible changes, done by an AI coding agent.
 
 - name: translation_diff
   url: https://github.com/Halvanhelv/translation_diff
   language: Ruby
-  hue: 175
   description: A translation cache for Ruby that re-translates only the sentences that changed. DeepL, Google, Azure, ModernMT, LibreTranslate and Amazon.
 
 - name: Invoice generator
   url: https://github.com/Halvanhelv/invoice-generator
   language: Rust
-  hue: 45
   description: A native desktop app for monthly invoices, written in Rust with egui.
 
 - name: Gravity Defied
   url: https://github.com/Halvanhelv/gravity-defied
   language: Ruby
-  hue: 265
   description: The 2004 J2ME motorbike game, ported to DragonRuby GTK.
+
+- name: claude-ci-line
+  url: https://github.com/Halvanhelv/claude-ci-line
+  language: TypeScript
+  description: A Claude Code mod that shows the CI state of the current branch as a line of checkpoints above the prompt.
+
+- name: attrfill
+  url: https://github.com/Halvanhelv/attrfill
+  language: Ruby
+  description: Automatic product attribute extraction from rules, an NER tagger, a known-product reference and review feedback.
+
+- name: zed-config
+  url: https://github.com/Halvanhelv/zed-config
+  language: Shell
+  description: Zed set up to look and behave like RubyMine for Ruby and Rails.

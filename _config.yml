@@ -17,6 +17,19 @@ author:
 github: "Halvanhelv"
 linkedin: "islam-gagiev"
 
+# Shown in the footer of every page.
+socials:
+  - name: GitHub
+    url: https://github.com/Halvanhelv
+  - name: LinkedIn
+    url: https://www.linkedin.com/in/islam-gagiev/
+  - name: Instagram
+    url: https://www.instagram.com/islam_gagiev_101
+  - name: HackerNoon
+    url: https://hackernoon.com/u/islam-gagiev-ruby
+  - name: JetRockets blog
+    url: https://jetrockets.com/blog/authors/islam-gagiev
+
 navigation:
   - text: Writing
     url: /archive
@@ -79,3 +92,12 @@ exclude:
   - vite.config.js
   - .ruby-version
   - .node-version
+
+# jekyll-seo-tag lists these as the author's profiles (schema.org sameAs).
+social:
+  name: Islam Gagiev
+  links:
+    - https://github.com/Halvanhelv
+    - https://www.linkedin.com/in/islam-gagiev/
+    - https://www.instagram.com/islam_gagiev_101
+    - https://hackernoon.com/u/islam-gagiev-ruby

@@ -7,31 +7,38 @@ title: Islam Gagiev
   <p>I'm Islam, a Ruby on Rails engineer and team lead at <a href="https://jetrockets.com">JetRockets</a>. I write about what we ship, what broke, and the fixes I sent upstream.</p>
 </header>
 
-<section aria-label="Articles">
-  {%- for post in site.posts %}{% include entry.html post=post %}{% endfor %}
+<section aria-labelledby="writing">
+  <h2 id="writing" class="sr-only">Latest writing</h2>
+  {%- for post in site.posts limit: 4 %}{% include entry.html post=post %}{% endfor %}
+  <p class="more"><a href="{{ '/archive' | relative_url }}">All {{ site.posts.size }} articles</a></p>
 </section>
 
+{% if site.data.projects.size > 0 %}
+<section class="block" aria-labelledby="made">
+  <h2 id="made">My projects</h2>
+  <p>Things I built and keep on GitHub.</p>
+  <ul class="made">
+    {%- for project in site.data.projects %}
+    <li>
+      <a href="{{ project.url }}">{{ project.name }}</a>
+      <p>{{ project.description }}</p>
+      <span>{{ project.language }}</span>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{% endif %}
+
 <section class="block" aria-labelledby="oss">
-  <h2 id="oss"><a href="{{ '/open-source' | relative_url }}">Open source</a></h2>
+  <h2 id="oss"><a href="{{ '/open-source' | relative_url }}">Contributed to</a></h2>
   <p>{% include totals.html %}</p>
   <ul class="compact">
     {%- for c in site.data.contributions.projects %}{% if c.featured %}
     <li><a href="https://github.com/{{ c.repo }}">{{ c.name }}</a><span>{% if c.merged > 0 %}{{ c.merged }} merged{% else %}{{ c.commits }} commit{% if c.commits != 1 %}s{% endif %}{% endif %}</span></li>
     {%- endif %}{% endfor %}
   </ul>
-  <p><a href="{{ '/open-source' | relative_url }}">All {{ site.data.contributions.projects.size }} projects</a></p>
+  <p class="more"><a href="{{ '/open-source' | relative_url }}">All {{ site.data.contributions.projects.size }} projects and every pull request</a></p>
 </section>
-
-{% if site.data.projects.size > 0 %}
-<section class="block" aria-labelledby="made">
-  <h2 id="made">Also made</h2>
-  <ul class="projects">
-    {%- for project in site.data.projects %}
-    <li><div class="projects__head"><a href="{{ project.url }}">{{ project.name }}</a><span>{{ project.language }}</span></div><p>{{ project.description }}</p></li>
-    {%- endfor %}
-  </ul>
-</section>
-{% endif %}
 
 {%- assign talks = site.data.talks | sort: "date" | reverse -%}
 {% if talks.size > 0 %}
