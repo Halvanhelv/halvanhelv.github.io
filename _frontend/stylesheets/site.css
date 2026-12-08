@@ -82,8 +82,12 @@ a:hover { color: var(--accent-hover); }
 
 .video { display: block; margin-top: 8px; color: var(--text); text-decoration: none; }
 .video img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
-.video span { display: inline-block; margin-top: 8px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-.video:hover span { color: var(--accent-hover); }
+.video > span:last-child { display: inline-block; margin-top: 8px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.video:hover > span:last-child { color: var(--accent-hover); }
+.video__frame { display: block; position: relative; }
+.video__frame img { display: block; }
+.video__play { position: absolute; left: 50%; top: 50%; width: 72px; height: 51px; transform: translate(-50%, -50%); transition: transform 120ms ease-out; }
+.video:hover .video__play { transform: translate(-50%, -50%) scale(1.06); }
 
 .foot { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 16px; }
 .foot span { color: var(--muted); margin-left: auto; }

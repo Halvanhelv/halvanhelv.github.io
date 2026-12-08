@@ -3,5 +3,5 @@
   <p class="entry__meta"><time datetime="{{ t.date | date: '%Y-%m-%d' }}">{{ t.date | date: "%-d %B %Y" }}</time>{% if t.event %}, {{ t.event }}{% endif %}{% if t.location %}, {{ t.location }}{% endif %}</p>
   <h2>{% if t.url %}<a href="{{ t.url }}">{{ t.name }}</a>{% else %}{{ t.name }}{% endif %}</h2>
   {% if t.summary %}<p>{{ t.summary }}</p>{% endif %}
-  {% if t.youtube_id %}<a class="video" href="https://www.youtube.com/watch?v={{ t.youtube_id }}">{% if t.thumbnail %}<img src="{{ t.thumbnail | relative_url }}" alt="Stream cover: {{ t.name | escape }}" width="1280" height="720" loading="lazy" />{% endif %}<span>Watch on YouTube</span></a>{% endif %}
+  {% if t.youtube_id %}<a class="video" href="https://www.youtube.com/watch?v={{ t.youtube_id }}">{% if t.thumbnail %}<span class="video__frame"><img src="{{ t.thumbnail | relative_url }}" alt="Stream cover: {{ t.name | escape }}" width="1280" height="720" loading="lazy" /><svg class="video__play" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.6 8.6 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.6 8.6 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.6 8.6 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.6 8.6 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#f00"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></span>{% endif %}<span>Watch on YouTube</span></a>{% endif %}
 </article>
