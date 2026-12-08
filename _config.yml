@@ -11,6 +11,7 @@ permalink: /blog/:title
 
 author:
   name: "Islam Gagiev"
+  picture: /assets/images/portrait-square.jpg
   statement: "Ruby on Rails engineer and team lead at JetRockets. I build AI features into Rails products, and contribute to Ruby tooling, from RubyLLM to Matz's Spinel compiler."
   bio: "Ruby on Rails engineer and team lead at JetRockets. Open-source contributor and author of browser_review_gate and translation_diff."
 

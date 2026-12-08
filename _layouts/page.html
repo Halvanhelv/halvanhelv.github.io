@@ -5,4 +5,7 @@ layout: default
   <h1>{{ page.heading | default: page.title }}</h1>
   {% if page.lede %}<p>{{ page.lede }}</p>{% endif %}
 </header>
+{%- if page.photo %}
+<figure class="page-photo"><img src="{{ page.photo | relative_url }}" alt="Portrait of {{ site.author.name }}" width="800" height="1000" /></figure>
+{%- endif %}
 <div class="prose">{{ content }}</div>

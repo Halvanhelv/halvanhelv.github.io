@@ -3,6 +3,8 @@ layout: page
 title: About
 heading: About me
 permalink: /about
+photo: /assets/images/portrait.jpg
+image: /assets/images/portrait.jpg
 description: About Islam Gagiev, Ruby on Rails engineer and team lead at JetRockets.
 ---
 
