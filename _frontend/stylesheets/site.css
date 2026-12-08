@@ -80,7 +80,10 @@ a:hover { color: var(--accent-hover); }
 .post-nav span { font-size: 14px; font-weight: 400; color: var(--muted); }
 .post-nav__older { text-align: right; grid-column: 2; }
 
-.video { width: 100%; aspect-ratio: 16 / 9; border: 0; margin-top: 8px; }
+.video { display: block; margin-top: 8px; color: var(--text); text-decoration: none; }
+.video img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+.video span { display: inline-block; margin-top: 8px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.video:hover span { color: var(--accent-hover); }
 
 .foot { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 16px; }
 .foot span { color: var(--muted); margin-left: auto; }

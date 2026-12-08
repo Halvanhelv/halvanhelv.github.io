@@ -1,4 +1,4 @@
-# Talks, streams and lectures, newest first. `youtube_id` embeds a recording.
+# Talks, streams and lectures, newest first. `youtube_id` links the recording; `thumbnail` is its cover, kept in assets because YouTube blocks embedding.
 - date: 2026-03-05
   name: "Automation as a business accelerator"
   event: "Master.hub, Academy of Digital Development"
@@ -12,4 +12,5 @@
   location: "Online stream"
   url: https://t.me/ingternet/209
   youtube_id: nZHPuJFQ3D8
+  thumbnail: /assets/images/talks/ingternet-2021.jpg
   summary: "Guest on the community's live stream (in Russian): how I moved from PHP to Ruby on Rails, and what paid courses do and don't give you."
