@@ -36,6 +36,10 @@ socials:
     icon: hackernoon
     url: https://hackernoon.com/u/islam-gagiev-ruby
 
+# Cookieless visit counting with GoatCounter (free, no cookie banner needed).
+# Put the site code from goatcounter.com here, e.g. "halvanhelv"; empty turns it off.
+goatcounter: ""
+
 navigation:
   - text: Writing
     url: /archive
