@@ -1,3 +1,7 @@
 <footer class="foot">
   {% include socials.html %}
+  {%- if site.simple_analytics %}
+  {%- assign domain = site.url | remove: "https://" | remove: "http://" %}
+  <a class="foot__badge" href="https://www.simpleanalytics.com/?utm_source={{ domain }}&amp;utm_content=badge" referrerpolicy="origin" target="_blank" rel="noopener noreferrer"><img src="https://simpleanalyticsbadges.com/{{ domain }}?background=17201e&amp;text=93a29c&amp;logo=8fd0c8&amp;border=2e3b38&amp;radius=8&amp;border-width=1" alt="Privacy-friendly analytics by Simple Analytics" loading="lazy" referrerpolicy="no-referrer-when-downgrade" height="32" /></a>
+  {%- endif %}
 </footer>
