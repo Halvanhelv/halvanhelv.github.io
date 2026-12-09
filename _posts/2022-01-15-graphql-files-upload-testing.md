@@ -1,5 +1,5 @@
 ---
-title: Graphql files upload testing
+title: GraphQL files upload testing
 render_with_liquid: false
 date: '2022-01-15'
 tags:

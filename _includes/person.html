@@ -1,0 +1,20 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "{% if page.url == '/' %}Person{% else %}ProfilePage{% endif %}",
+  {%- if page.url != '/' %}
+  "mainEntity": {
+    "@type": "Person",
+  {%- endif %}
+    "name": {{ site.author.name | jsonify }},
+    "url": {{ '/' | absolute_url | jsonify }},
+    "image": {{ site.author.picture | absolute_url | jsonify }},
+    "jobTitle": "Ruby on Rails engineer and team lead",
+    "worksFor": { "@type": "Organization", "name": "JetRockets", "url": "https://jetrockets.com" },
+    "knowsAbout": ["Ruby", "Ruby on Rails", "AI engineering", "Open source"],
+    "sameAs": [{% for s in site.socials %}{{ s.url | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}]
+  {%- if page.url != '/' %}
+  }
+  {%- endif %}
+}
+</script>

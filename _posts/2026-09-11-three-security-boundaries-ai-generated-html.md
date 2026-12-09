@@ -23,7 +23,7 @@ The risk that actually shaped the design is prompt injection, and the chain is s
 
 So we settled on one rule: nothing upstream of the browser gets trusted. That covers the uploader, the prompt, the agent architecture, and our own QA step.
 
-![](/assets/images/posts/three-security-boundaries-ai-generated-html/1.png)
+![Diagram: authoring-side steps reduce prompt-injection risk, while identity, origin and capability are enforced by the browser at delivery](/assets/images/posts/three-security-boundaries-ai-generated-html/1.png)
 
 *The line is where trust stops. Everything above it helps, and none of it stops a determined author. Everything below it is enforced by the viewer's browser.*
 
@@ -39,7 +39,7 @@ Generation will ship with three mitigations around it. None of them is a boundar
 
 All three stay. What we actually rely on is what the browser will refuse to do, and that splits three ways: identity (who is allowed to open this), origin (where the code runs), and capability (what it can reach once it runs). Each boundary is enforced by a different mechanism, so breaking one does not open the others: a leaked link still hits an authorization check, a hostile script still has no network, and code that ignored every instruction in its prompt still cannot read the app's cookies.
 
-![](/assets/images/posts/three-security-boundaries-ai-generated-html/2.png)
+![Diagram: three gates between a recipient and the artifact, identity, origin and capability, each enforced by a different mechanism](/assets/images/posts/three-security-boundaries-ai-generated-html/2.png)
 
 *Three gates, three mechanisms. The first is enforced by our server on every open. The other two are enforced by the viewer's browser.*
 
@@ -51,7 +51,7 @@ It did not survive review.
 
 The post-redirect URL is a bearer credential sitting in the address bar. Anyone the client forwards it to gets in for the lifetime of the token, and the whole point of the feature was that forwarding a link should not grant access. It also breaks the way users hate: reload after the token expires and you get an error on a link that worked five minutes ago. Bookmark it and it never works again.
 
-![](/assets/images/posts/three-security-boundaries-ai-generated-html/3.png)
+![Diagram: a rejected signed-token redirect compared with the shipped wrapper page that has no fetchable content URL](/assets/images/posts/three-security-boundaries-ai-generated-html/3.png)
 
 *The difference is one box. Deleting the token URL removes the only artifact that survives a forward. What remains is a link whose value depends entirely on who is holding it.*
 
@@ -86,7 +86,7 @@ The ideal version goes one step further: every artifact on its own subdomain, so
 
 Before wrapping the artifact host in a Rails engine, I opened the new domain and typed a few paths in by hand to see what was reachable. `/login` answered. Rodauth, our auth layer, is Rack middleware that sits ahead of the router, so it was serving the whole login flow on the untrusted-content domain, and would have set a session cookie there. An engine would not have touched this: `isolate_namespace` isolates constant lookup, not hosts and not middleware.
 
-![](/assets/images/posts/three-security-boundaries-ai-generated-html/4.png)
+![Diagram: before and after a router constraint stops Rodauth middleware from answering on the untrusted domain](/assets/images/posts/three-security-boundaries-ai-generated-html/4.png)
 
 *The auth layer was not where the router was. A Rails engine would have isolated names, and this request never reached the router at all.*
 
@@ -116,7 +116,7 @@ The constraint that shaped all of this: the artifact must render on the second d
 
 So the second domain serves a shim. A static page with no artifact data, no session, and no database access. The authenticated app page frames it and hands the HTML over by postMessage.
 
-![](/assets/images/posts/three-security-boundaries-ai-generated-html/5.png)
+![Diagram: the wrapper page on the app origin hands the HTML to a shim on a separate domain, which renders it in a sandboxed nested iframe](/assets/images/posts/three-security-boundaries-ai-generated-html/5.png)
 
 *1 the app page frames the shim, nonce in the fragment. 2 the shim announces itself with that nonce. 3 the app checks origin, source, type and nonce, removes its listener, then posts the HTML. 4 the shim re-checks all four and writes it once into a nested sandboxed frame.*
 
@@ -191,7 +191,7 @@ We ran the whole setup through an adversarial battery: over 40 exfiltration vect
 
 Three channels sit outside what CSP can close today, and the battery pinned down how each of them behaves.
 
-![](/assets/images/posts/three-security-boundaries-ai-generated-html/6.png)
+![Diagram: channels that stay open from the sandboxed artifact realm, WebRTC, preconnect and DNS prefetch, despite CSP and sandbox](/assets/images/posts/three-security-boundaries-ai-generated-html/6.png)
 
 *Three channels stay open, and none of them can be closed from our side. They never reach application data. They do leave the viewer's machine, which is why the honest place to record them is a decision record, not a mitigation.*
 

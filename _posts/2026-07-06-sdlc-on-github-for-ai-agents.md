@@ -28,7 +28,7 @@ Here's the payoff, up front.
 
 A PM, not a developer, opens a GitHub issue: a normal, well-scoped ticket with acceptance criteria. They add one label: **`ai-friendly`**. That's the entire interface.
 
-![](/assets/images/posts/sdlc-on-github-for-ai-agents/1.png)
+![GitHub issue timeline: labels move from ai-friendly to ai:working to ai:done as the agent picks up the ticket and opens a pull request](/assets/images/posts/sdlc-on-github-for-ai-agents/1.png)
 
 *The whole loop in one issue timeline: label on → agent claims the task → verified commit → PR →* ***`ai:done`***
 
@@ -55,7 +55,7 @@ We didn't try to rebuild Asana feature-for-feature. We rebuilt the 20% we actual
 - **Monthly cycles via the built-in** **`Iteration`** **field**, so one saved view, "Current", always shows the live month.
 - **Month views as saved filters**, not separate boards.
 
-![](/assets/images/posts/sdlc-on-github-for-ai-agents/2.png)
+![GitHub Projects board for the current iteration with Backlog, On Hold, To Do and In Progress columns](/assets/images/posts/sdlc-on-github-for-ai-agents/2.png)
 
 *The Delivery board. Tabs across the top are saved views: "Current" is just a filter on **`iteration:@current`**, and month views are filters too. Columns are our custom* ***`Stage`***
 
@@ -103,7 +103,7 @@ The guard stage does the checking, because an issue written by anyone turns into
 
 The finish stage closes the loop on the issue: it marks the issue **`ai:done`** *only if an open PR actually exists*, because "the agent said it succeeded" is not the same as "there is a PR". Otherwise the issue gets **`ai:failed`** with a link to the logs.
 
-![](/assets/images/posts/sdlc-on-github-for-ai-agents/3.png)
+![Merged pull request opened by the AI agent, with a summary, list of changes and acceptance criteria](/assets/images/posts/sdlc-on-github-for-ai-agents/3.png)
 
 *What the reviewer sees: a PR authored by the agent, with a summary, acceptance criteria checked off, and* ***`Closes #957`***
 

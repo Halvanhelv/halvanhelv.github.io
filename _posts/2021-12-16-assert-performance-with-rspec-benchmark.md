@@ -1,5 +1,5 @@
 ---
-title: Assert performance with Rspec benchmark
+title: Assert performance with RSpec benchmark
 render_with_liquid: false
 date: '2021-12-16'
 tags:

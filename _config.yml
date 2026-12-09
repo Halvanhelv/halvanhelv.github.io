@@ -1,6 +1,8 @@
 # Site
 title: "Islam Gagiev"
-description: "Ruby on Rails engineer and team lead at JetRockets, open-source contributor."
+tagline: "Ruby on Rails engineer and team lead"
+description: "Islam Gagiev, Ruby on Rails engineer and team lead at JetRockets. Articles on building AI features in Rails, open-source contributions and talks."
+locale: en_US
 lang: en
 timezone: Asia/Tbilisi
 # The public origin. CI overrides it with the origin GitHub Pages reports, so a
@@ -12,6 +14,7 @@ permalink: /blog/:title
 author:
   name: "Islam Gagiev"
   picture: /assets/images/portrait-square.jpg
+  url: https://halvanhelv.github.io/about
   statement: "Ruby on Rails engineer and team lead at JetRockets. I build AI features into Rails products, and contribute to Ruby tooling, from RubyLLM to Matz's Spinel compiler."
   bio: "Ruby on Rails engineer and team lead at JetRockets. Open-source contributor and author of browser_review_gate and translation_diff."
 
