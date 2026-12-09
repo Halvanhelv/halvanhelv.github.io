@@ -3,7 +3,8 @@
 
 # Checks a built site in _site before it is deployed:
 #   - internal links, images, scripts and stylesheets resolve (html-proofer);
-#   - every page's canonical URL is under the site URL and matches its own path;
+#   - every page's canonical URL is under the site URL and matches its own path,
+#     or, for an article published first elsewhere, is that original (canonical_url);
 #   - feed.xml and sitemap.xml parse, point at the site URL, and sitemap
 #     entries exist on disk;
 #   - nothing private (research notes, sources) was published.
@@ -14,12 +15,17 @@ require "html-proofer"
 require "nokogiri"
 require "yaml"
 require "uri"
+require "date"
 
 SITE_DIR = File.expand_path("../_site", __dir__)
 site_url = (ARGV[0] || YAML.load_file(File.expand_path("../_config.yml", __dir__))["url"]).chomp("/")
 errors = []
 
 abort "No #{SITE_DIR}: run the build first" unless Dir.exist?(SITE_DIR)
+
+ORIGINALS = Dir.glob(File.expand_path("../_posts/*.md", __dir__)).filter_map do |post|
+  YAML.safe_load(File.read(post).split(/^---\s*$/)[1], permitted_classes: [Date])["canonical_url"]
+end
 
 HTMLProofer.check_directory(
   SITE_DIR,
@@ -45,7 +51,7 @@ Dir.glob("#{SITE_DIR}/**/*.html").each do |file|
   expected = rel.sub(%r{/index\.html\z}, "/").sub(/\.html\z/, "")
   if canonical.nil?
     errors << "#{rel}: no canonical link"
-  elsif canonical != "#{site_url}#{expected}"
+  elsif canonical != "#{site_url}#{expected}" && !(rel.start_with?("/blog/") && ORIGINALS.include?(canonical))
     errors << "#{rel}: canonical #{canonical}, expected #{site_url}#{expected}"
   end
   errors << "#{rel}: no <title>" if doc.at("title").to_s.empty?

@@ -1,4 +1,6 @@
 ---
+sitemap: false
+canonical_url: https://jetrockets.com/blog/migrating-to-rubyllm-2-0-what-we-deleted-and-what-came-back
 title: 'Migrating to RubyLLM 2.0: What We Deleted and What Came Back'
 render_with_liquid: false
 date: '2026-09-24'

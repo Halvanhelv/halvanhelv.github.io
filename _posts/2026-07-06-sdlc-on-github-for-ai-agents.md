@@ -1,4 +1,6 @@
 ---
+sitemap: false
+canonical_url: https://jetrockets.com/blog/we-rebuilt-our-sdlc-on-github-so-ai-agents-could-pick-up-tickets
 title: We Rebuilt Our SDLC on GitHub So AI Agents Could Pick Up Tickets
 render_with_liquid: false
 date: '2026-07-06'

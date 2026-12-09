@@ -1,4 +1,6 @@
 ---
+sitemap: false
+canonical_url: https://jetrockets.com/blog/how-to-quickly-get-a-random-set-of-rows-from-a-postgres-table
 title: How to quickly get a random set of rows from a PostgreSQL table?
 render_with_liquid: false
 date: '2022-07-20'

@@ -1,4 +1,6 @@
 ---
+sitemap: false
+canonical_url: https://jetrockets.com/blog/building-a-resilient-ai-client-in-ruby-with-stoplight-and-ruby_llm
 title: Building a resilient AI Client in Ruby with Stoplight and Ruby_LLM
 render_with_liquid: false
 date: '2025-10-23'

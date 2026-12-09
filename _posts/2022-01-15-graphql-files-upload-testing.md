@@ -1,4 +1,6 @@
 ---
+sitemap: false
+canonical_url: https://jetrockets.com/blog/graphql-files-upload-testing
 title: GraphQL files upload testing
 render_with_liquid: false
 date: '2022-01-15'

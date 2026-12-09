@@ -1,4 +1,6 @@
 ---
+sitemap: false
+canonical_url: https://hackernoon.com/engineering-a-secure-execution-environment-for-ai-generated-artifacts
 title: Engineering a Secure Execution Environment for AI-Generated Artifacts
 render_with_liquid: false
 date: '2026-11-26'

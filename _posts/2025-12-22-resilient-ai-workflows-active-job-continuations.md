@@ -1,4 +1,6 @@
 ---
+sitemap: false
+canonical_url: https://jetrockets.com/blog/resilient-ai-workflows-with-activejob-continuable-in-rails
 title: Resilient AI Workflows in Rails 8.1 with Active Job Continuations
 render_with_liquid: false
 date: '2025-12-22'

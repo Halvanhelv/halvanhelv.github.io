@@ -1,4 +1,6 @@
 ---
+sitemap: false
+canonical_url: https://hackernoon.com/three-security-boundaries-for-hosting-untrusted-ai-generated-html
 title: Three Security Boundaries for Hosting Untrusted, AI-Generated HTML
 render_with_liquid: false
 date: '2026-09-11'

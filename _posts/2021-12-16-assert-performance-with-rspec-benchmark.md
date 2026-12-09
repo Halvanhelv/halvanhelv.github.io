@@ -1,4 +1,6 @@
 ---
+sitemap: false
+canonical_url: https://jetrockets.com/blog/assert-performance-with-rspec-benchmark
 title: Assert performance with RSpec benchmark
 render_with_liquid: false
 date: '2021-12-16'
